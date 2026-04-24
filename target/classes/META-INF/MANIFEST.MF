@@ -1,0 +1,30 @@
+Manifest-Version: 1.0
+Atlassian-Build-Date: 2026-04-23T18:07:22+0800
+Atlassian-Plugin-Key: com.jingao.jira.theme.jira-china-theme
+Bnd-LastModified: 1776938922120
+Build-Jdk: 11.0.30
+Built-By: wuzhengxing
+Bundle-Description: This is the com.jingao.jira.theme:jira-china-theme p
+ lugin for Atlassian JIRA.
+Bundle-DocURL: http://www.example.com/
+Bundle-ManifestVersion: 2
+Bundle-Name: jira-china-theme
+Bundle-SymbolicName: com.jingao.jira.theme.jira-china-theme
+Bundle-Vendor: Example Company
+Bundle-Version: 1.0.0.SNAPSHOT
+Created-By: Apache Maven Bundle Plugin
+Export-Package: com.jingao.jira.theme.api;version="1.0.0"
+Import-Package: org.eclipse.gemini.blueprint.context;resolution:=optiona
+ l,org.eclipse.gemini.blueprint.service.exporter;resolution:=optional,or
+ g.eclipse.gemini.blueprint.service.exporter.support;resolution:=optiona
+ l,org.eclipse.gemini.blueprint.service.importer.support;resolution:=opt
+ ional,com.atlassian.annotations.nonnull,com.atlassian.plugin,com.atlass
+ ian.plugin.module,com.atlassian.plugin.osgi.external,com.atlassian.sal.
+ api,com.jingao.jira.theme.api,javax.annotation,org.osgi.framework,org.s
+ lf4j,org.springframework.beans,org.springframework.beans.factory,org.sp
+ ringframework.beans.factory.config,org.springframework.cglib.core,org.s
+ pringframework.cglib.proxy,org.springframework.cglib.reflect,org.spring
+ framework.context,org.springframework.context.annotation,org.springfram
+ ework.core.type
+Spring-Context: *
+Tool: Bnd-3.5.0.201709291849

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<atlassian-plugin key="com.jingao.jira.theme.jira-china-theme-tests" name="jira-china-theme" plugins-version="2"> 
+  <plugin-info> 
+    <description>This is the com.jingao.jira.theme:jira-china-theme plugin for Atlassian JIRA.</description>  
+    <version>1.0.0-SNAPSHOT</version>  
+    <vendor name="Example Company" url="http://www.example.com/"/> 
+  </plugin-info>  
+  <!-- from our base plugin -->  
+  <component-import key="myComponent" interface="com.jingao.jira.theme.api.MyPluginComponent"/>  
+  <!-- from the product container -->  
+  <component-import key="applicationProperties" interface="com.atlassian.sal.api.ApplicationProperties"/>  
+  <component key="my-component-wired-test" class="it.com.jingao.jira.theme.MyComponentWiredTest" public="true">
+    <interface>it.com.jingao.jira.theme.MyComponentWiredTest</interface>
+    <service-properties>
+      <entry key="inProductTest" value="true"/>
+    </service-properties>
+  </component>
+</atlassian-plugin>
