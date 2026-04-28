@@ -1,0 +1,1 @@
+(function(){document.addEventListener("change",function(a){"activeTheme"===a.target.name&&(document.querySelectorAll(".aui-buttons label").forEach(function(a){a.classList.remove("aui-button-primary")}),a.target.parentElement&&a.target.parentElement.classList.add("aui-button-primary"))})})();

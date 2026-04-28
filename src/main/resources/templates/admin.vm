@@ -1,0 +1,83 @@
+## 行政办公主题 — 配置管理
+
+#if($request.getParameter("saved") == "true")
+<div class="aui-message aui-message-success">
+    <p><strong>配置已保存。</strong>刷新页面后主题更改立即生效。</p>
+</div>
+#end
+
+<div id="jct-admin-container">
+    <form id="jct-admin-form" method="POST" action="">
+
+        <!-- 主题选择 -->
+        <div class="field-group">
+            <label for="activeTheme">主题风格</label>
+            <div class="aui-buttons" role="group" aria-label="主题选择">
+                <label class="aui-button #if($activeTheme == $THEME_PALACE_RED)aui-button-primary#end">
+                    <input type="radio" name="activeTheme" value="$THEME_PALACE_RED"
+                           #if($activeTheme == $THEME_PALACE_RED)checked#end>
+                    🏮 故宫红
+                </label>
+                <label class="aui-button #if($activeTheme == $THEME_TECH_GRAY)aui-button-primary#end">
+                    <input type="radio" name="activeTheme" value="$THEME_TECH_GRAY"
+                           #if($activeTheme == $THEME_TECH_GRAY)checked#end>
+                    🖥 科技灰
+                </label>
+            </div>
+            <div class="description">选择界面主色调风格</div>
+        </div>
+
+        <!-- 宋体字体 -->
+        <div class="field-group">
+            <label for="songFontEnabled">全局宋体字体</label>
+            <label>
+                <input type="checkbox" id="songFontEnabled" name="songFontEnabled"
+                       value="true" #if($songFontEnabled)checked#end>
+                启用（图标字体、代码块、JQL 编辑器不受影响）
+            </label>
+            <div class="description">将 Jira 全局字体替换为宋体</div>
+        </div>
+
+        <!-- 左侧导航 -->
+        <div class="field-group">
+            <label for="sideNavEnabled">左侧纵向导航</label>
+            <label>
+                <input type="checkbox" id="sideNavEnabled" name="sideNavEnabled"
+                       value="true" #if($sideNavEnabled)checked#end>
+                启用（隐藏顶部横向导航，改为左侧纵向）
+            </label>
+            <div class="description">将 Jira 顶部主导航改为左侧纵向，支持折叠</div>
+        </div>
+
+        <!-- 登录页改造 -->
+        <div class="field-group">
+            <label for="loginThemeEnabled">登录页视觉改造</label>
+            <label>
+                <input type="checkbox" id="loginThemeEnabled" name="loginThemeEnabled"
+                       value="true" #if($loginThemeEnabled)checked#end>
+                启用（SSO / LDAP 认证机制不受影响）
+            </label>
+            <div class="description">为登录页应用主题配色和布局，不修改认证逻辑</div>
+        </div>
+
+        <div class="buttons-container">
+            <div class="buttons">
+                <input type="submit" class="aui-button aui-button-primary" value="保存配置">
+                <a href="/secure/Dashboard.jspa" class="aui-button aui-button-link">取消</a>
+            </div>
+        </div>
+
+    </form>
+
+    <!-- 主题预览色块 -->
+    <div id="jct-preview-panel" style="margin-top:32px">
+        <h3>主题预览</h3>
+        <div style="display:flex;gap:16px">
+            <div style="width:120px;height:60px;background:#8B1A1A;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px">故宫红</div>
+            <div style="width:120px;height:60px;background:#2D4059;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px">科技灰</div>
+        </div>
+        <p style="margin-top:8px;color:#666;font-size:12px">
+            提示：保存后前往 <a href="/secure/Dashboard.jspa">Dashboard</a> 预览效果。
+        </p>
+    </div>
+</div>

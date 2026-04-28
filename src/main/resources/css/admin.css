@@ -1,0 +1,28 @@
+/* admin.css — 配置管理页面样式 */
+#jct-admin-container {
+    max-width: 720px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+#jct-admin-container .field-group {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+#jct-admin-container .field-group:last-of-type {
+    border-bottom: none;
+}
+
+#jct-admin-container .aui-buttons label {
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+#jct-preview-panel {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 20px 24px;
+}

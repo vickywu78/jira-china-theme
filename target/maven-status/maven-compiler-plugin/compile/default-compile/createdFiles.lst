@@ -1,3 +1,7 @@
-com/jingao/jira/theme/api/MyPluginComponent.class
-com/jingao/jira/theme/impl/MyPluginComponentImpl.class
+com/jingao/jira/theme/impl/ThemeConfigServiceImpl.class
 com/jingao/jira/theme/config/MyPluginJavaConfig.class
+com/jingao/jira/theme/rest/ThemeConfigResource.class
+com/jingao/jira/theme/impl/MyPluginComponentImpl.class
+com/jingao/jira/theme/api/MyPluginComponent.class
+com/jingao/jira/theme/servlet/ThemeAdminServlet.class
+com/jingao/jira/theme/api/ThemeConfigService.class

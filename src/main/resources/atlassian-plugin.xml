@@ -1,24 +1,87 @@
 <atlassian-plugin key="${atlassian.plugin.key}" name="${project.name}" plugins-version="2">
+
     <plugin-info>
         <description>${project.description}</description>
         <version>${project.version}</version>
-        <vendor name="${project.organization.name}" url="${project.organization.url}" />
+        <vendor name="${project.organization.name}" url="${project.organization.url}"/>
         <param name="plugin-icon">images/pluginIcon.png</param>
         <param name="plugin-logo">images/pluginLogo.png</param>
+        <param name="atlassian-data-center-compatible">true</param>
     </plugin-info>
 
-    <!-- add our i18n resource -->
+    <!-- ============================================================
+         i18n
+         ============================================================ -->
     <resource type="i18n" name="i18n" location="jira-china-theme"/>
-    
-    <!-- add our web resources -->
-    <web-resource key="jira-china-theme-resources" name="jira-china-theme Web Resources">
-        <dependency>com.atlassian.auiplugin:ajs</dependency>
-        
-        <resource type="download" name="jira-china-theme.css" location="/css/jira-china-theme.css"/>
-        <resource type="download" name="jira-china-theme.js" location="/js/jira-china-theme.js"/>
-        <resource type="download" name="images/" location="/images"/>
 
-        <context>jira-china-theme</context>
+    <!-- ============================================================
+         Web Resource — 全局主题（注入到所有 Jira 页面）
+         context="atl.general" 确保在所有 Jira 页面加载
+         ============================================================ -->
+    <web-resource key="jira-china-theme-global" name="全局主题资源">
+        <!-- 依赖 Jira AUI jQuery -->
+        <dependency>com.atlassian.auiplugin:ajs</dependency>
+        <dependency>com.atlassian.auiplugin:aui-experimental-iconfont</dependency>
+
+        <resource type="download" name="jira-china-theme.css" location="/css/jira-china-theme.css"/>
+        <resource type="download" name="jira-china-theme.js"  location="/js/jira-china-theme.js"/>
+        <resource type="download" name="images/"              location="/images"/>
+
+        <!-- 注入到所有 Jira 页面（含登录页） -->
+        <context>atl.general</context>
+        <context>login</context>
     </web-resource>
-    
+
+    <!-- ============================================================
+         Web Resource — 管理配置页专用样式
+         ============================================================ -->
+    <web-resource key="jira-china-theme-admin-resources" name="管理配置页资源">
+        <dependency>com.atlassian.auiplugin:ajs</dependency>
+        <dependency>com.atlassian.auiplugin:aui-forms</dependency>
+        <dependency>com.atlassian.auiplugin:aui-buttons</dependency>
+
+        <resource type="download" name="admin.css" location="/css/admin.css"/>
+        <resource type="download" name="admin.js"  location="/js/admin.js"/>
+
+        <context>jct-admin</context>
+    </web-resource>
+
+    <!-- ============================================================
+         REST Module
+         ============================================================ -->
+    <rest key="jira-china-theme-rest" path="/jira-china-theme" version="1.0">
+        <description>主题配置 REST API</description>
+        <package>com.jingao.jira.theme.rest</package>
+    </rest>
+
+    <!-- ============================================================
+         Servlet — 管理配置页
+         ============================================================ -->
+    <servlet key="theme-admin-servlet"
+             name="主题管理配置页"
+             class="com.jingao.jira.theme.servlet.ThemeAdminServlet">
+        <description>行政办公主题配置管理页面</description>
+        <url-pattern>/jira-china-theme/admin</url-pattern>
+    </servlet>
+
+    <!-- ============================================================
+         系统管理菜单扩展点
+         ============================================================ -->
+    <web-section key="jct-admin-section"
+                 name="主题配置"
+                 location="system.admin"
+                 weight="200">
+        <label>界面主题</label>
+    </web-section>
+
+    <web-item key="jct-admin-link"
+              name="行政办公主题配置"
+              section="system.admin/jct-admin-section"
+              weight="10">
+        <label>行政办公主题</label>
+        <link linkId="jct-admin-link">/plugins/servlet/jira-china-theme/admin</link>
+        <tooltip>配置故宫红 / 科技灰主题及左侧导航选项</tooltip>
+    </web-item>
+
+
 </atlassian-plugin>

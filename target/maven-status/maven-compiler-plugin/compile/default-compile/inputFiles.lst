@@ -1,3 +1,7 @@
 /data/wuzhengxing/.claude/projects/plugindemo/jira-china-theme/src/main/java/com/jingao/jira/theme/api/MyPluginComponent.java
+/data/wuzhengxing/.claude/projects/plugindemo/jira-china-theme/src/main/java/com/jingao/jira/theme/api/ThemeConfigService.java
 /data/wuzhengxing/.claude/projects/plugindemo/jira-china-theme/src/main/java/com/jingao/jira/theme/config/MyPluginJavaConfig.java
 /data/wuzhengxing/.claude/projects/plugindemo/jira-china-theme/src/main/java/com/jingao/jira/theme/impl/MyPluginComponentImpl.java
+/data/wuzhengxing/.claude/projects/plugindemo/jira-china-theme/src/main/java/com/jingao/jira/theme/impl/ThemeConfigServiceImpl.java
+/data/wuzhengxing/.claude/projects/plugindemo/jira-china-theme/src/main/java/com/jingao/jira/theme/rest/ThemeConfigResource.java
+/data/wuzhengxing/.claude/projects/plugindemo/jira-china-theme/src/main/java/com/jingao/jira/theme/servlet/ThemeAdminServlet.java

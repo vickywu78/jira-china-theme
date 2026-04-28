@@ -1,0 +1,598 @@
+/**
+ * jira-china-theme.css
+ * 行政办公风格主题 — 故宫红 / 科技灰
+ *
+ * 规则：
+ *  1. 所有样式仅作用于 body[data-jct-theme] 后代，保证插件禁用后完全还原。
+ *  2. 图标字体、代码块、JQL 编辑器排除在全局字体覆盖范围之外。
+ *  3. 左侧导航通过 JS 添加 .jct-sidenav 类到 #page-body 上后激活。
+ *  4. 登录页样式仅作用于 body.login-page[data-jct-theme]。
+ *  5. 系统管理页面（body.admin-page）字体保守覆盖。
+ */
+
+/* ============================================================
+   CSS 自定义属性（设计令牌）
+   ============================================================ */
+
+/* ---------- 故宫红主题 ---------- */
+body[data-jct-theme="palace-red"] {
+    /* 主色 */
+    --jct-primary:        #8B1A1A;   /* 故宫深红 */
+    --jct-primary-hover:  #A52020;
+    --jct-primary-light:  #C0392B;
+    --jct-primary-bg:     #FDF3F3;   /* 极淡红底 */
+
+    /* 导航 */
+    --jct-nav-bg:         #6B1212;   /* 暗红导航背景 */
+    --jct-nav-text:       #F5E6E6;
+    --jct-nav-hover-bg:   #8B1A1A;
+    --jct-nav-active-bg:  #C0392B;
+    --jct-nav-active-text:#FFFFFF;
+    --jct-nav-border:     #4A0D0D;
+    --jct-nav-width:      220px;
+
+    /* 顶栏 */
+    --jct-topbar-bg:      #8B1A1A;
+    --jct-topbar-text:    #FFFFFF;
+
+    /* 内容区 */
+    --jct-content-bg:     #FAFAFA;
+    --jct-surface:        #FFFFFF;
+    --jct-border:         #DCCFCF;
+    --jct-text-primary:   #2C1A1A;
+    --jct-text-secondary: #6B4C4C;
+    --jct-link:           #8B1A1A;
+    --jct-link-hover:     #C0392B;
+
+    /* 按钮 */
+    --jct-btn-primary-bg:      #8B1A1A;
+    --jct-btn-primary-text:    #FFFFFF;
+    --jct-btn-primary-hover:   #A52020;
+
+    /* 登录页 */
+    --jct-login-bg:       #6B1212;
+    --jct-login-panel-bg: #FFFFFF;
+    --jct-login-accent:   #C0392B;
+
+    /* 字体 */
+    --jct-font-family: "SimSun", "宋体", "STSong", serif;
+    --jct-font-size-base: 14px;
+}
+
+/* ---------- 科技灰主题 ---------- */
+body[data-jct-theme="tech-gray"] {
+    --jct-primary:        #2D4059;
+    --jct-primary-hover:  #3A5270;
+    --jct-primary-light:  #4A6FA5;
+    --jct-primary-bg:     #F0F4FA;
+
+    --jct-nav-bg:         #1E2D3D;
+    --jct-nav-text:       #C8D6E5;
+    --jct-nav-hover-bg:   #2D4059;
+    --jct-nav-active-bg:  #4A6FA5;
+    --jct-nav-active-text:#FFFFFF;
+    --jct-nav-border:     #152232;
+    --jct-nav-width:      220px;
+
+    --jct-topbar-bg:      #2D4059;
+    --jct-topbar-text:    #FFFFFF;
+
+    --jct-content-bg:     #F5F7FA;
+    --jct-surface:        #FFFFFF;
+    --jct-border:         #CDD5E0;
+    --jct-text-primary:   #1A2535;
+    --jct-text-secondary: #4A6080;
+    --jct-link:           #2D4059;
+    --jct-link-hover:     #4A6FA5;
+
+    --jct-btn-primary-bg:      #2D4059;
+    --jct-btn-primary-text:    #FFFFFF;
+    --jct-btn-primary-hover:   #3A5270;
+
+    --jct-login-bg:       #1E2D3D;
+    --jct-login-panel-bg: #FFFFFF;
+    --jct-login-accent:   #4A6FA5;
+
+    --jct-font-family: "SimSun", "宋体", "STSong", serif;
+    --jct-font-size-base: 14px;
+}
+
+/* ============================================================
+   全局字体覆盖（宋体）
+   排除：图标字体、代码块、JQL 编辑器、等宽字体
+   ============================================================ */
+
+body[data-jct-theme].jct-font-enabled,
+body[data-jct-theme].jct-font-enabled *:not(
+    [class*="aui-iconfont"],
+    [class*="aui-icon"],
+    [class^="fa-"],
+    [class^="glyphicon"],
+    code,
+    pre,
+    kbd,
+    samp,
+    .monospaced,
+    .code,
+    .jql-editor,
+    .jql-editor *,
+    .CodeMirror,
+    .CodeMirror *,
+    #jql-editor,
+    #jql-editor *,
+    .atlassian-icon,
+    .atlassian-icon *,
+    .jira-icon,
+    .jira-icon *
+) {
+    font-family: var(--jct-font-family) !important;
+}
+
+body[data-jct-theme].jct-font-enabled code,
+body[data-jct-theme].jct-font-enabled pre,
+body[data-jct-theme].jct-font-enabled kbd,
+body[data-jct-theme].jct-font-enabled samp,
+body[data-jct-theme].jct-font-enabled .monospaced,
+body[data-jct-theme].jct-font-enabled .jql-editor,
+body[data-jct-theme].jct-font-enabled .CodeMirror {
+    font-family: "Consolas", "Monaco", "Courier New", monospace !important;
+}
+
+/* ============================================================
+   全局色彩 & 基础样式
+   ============================================================ */
+
+body[data-jct-theme] {
+    background-color: var(--jct-content-bg);
+    color: var(--jct-text-primary);
+    font-size: var(--jct-font-size-base);
+}
+
+body[data-jct-theme] a {
+    color: var(--jct-link);
+}
+
+body[data-jct-theme] a:hover {
+    color: var(--jct-link-hover);
+}
+
+/* ============================================================
+   顶部导航栏 — 应用主色
+   ============================================================ */
+
+body[data-jct-theme] #header,
+body[data-jct-theme] .aui-header {
+    background-color: var(--jct-topbar-bg) !important;
+    border-bottom: none !important;
+}
+
+body[data-jct-theme] #header a,
+body[data-jct-theme] .aui-header a {
+    color: var(--jct-topbar-text) !important;
+}
+
+body[data-jct-theme] #header .aui-header-logo .aui-header-logo-text,
+body[data-jct-theme] .aui-header .aui-header-logo-text {
+    color: var(--jct-topbar-text) !important;
+}
+
+/* ============================================================
+   左侧纵向导航
+   当 JS 在 #page-body 上添加 jct-sidenav-active 时激活
+   ============================================================ */
+
+/* --- 隐藏原始顶部导航条目（保留 logo / 用户头像区） --- */
+body[data-jct-theme].jct-sidenav-active #header .aui-nav,
+body[data-jct-theme].jct-sidenav-active #header .aui-header-primary .aui-nav {
+    display: none !important;
+}
+
+/* --- 左侧导航容器 --- */
+body[data-jct-theme].jct-sidenav-active #jct-side-nav {
+    display: flex !important;
+}
+
+#jct-side-nav {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--jct-nav-width, 220px);
+    height: 100vh;
+    background-color: var(--jct-nav-bg);
+    border-right: 1px solid var(--jct-nav-border);
+    flex-direction: column;
+    z-index: 9900;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.18);
+    transition: width 0.2s ease;
+}
+
+/* --- 折叠态 --- */
+body[data-jct-theme].jct-nav-collapsed #jct-side-nav {
+    width: 56px;
+}
+
+body[data-jct-theme].jct-nav-collapsed #jct-side-nav .jct-nav-label,
+body[data-jct-theme].jct-nav-collapsed #jct-side-nav .jct-nav-group-title {
+    display: none;
+}
+
+body[data-jct-theme].jct-nav-collapsed #jct-side-nav .jct-nav-item a {
+    justify-content: center;
+    padding: 10px 0;
+}
+
+/* --- LOGO 区域 --- */
+#jct-side-nav .jct-nav-logo {
+    display: flex;
+    align-items: center;
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--jct-nav-border);
+    min-height: 56px;
+    flex-shrink: 0;
+}
+
+#jct-side-nav .jct-nav-logo img {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+#jct-side-nav .jct-nav-logo .jct-nav-logo-text {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--jct-nav-active-text);
+    margin-left: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* --- 折叠按钮 --- */
+#jct-nav-toggle {
+    position: absolute;
+    top: 14px;
+    right: -14px;
+    width: 28px;
+    height: 28px;
+    background: var(--jct-nav-bg);
+    border: 1px solid var(--jct-nav-border);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--jct-nav-text);
+    font-size: 12px;
+    z-index: 9901;
+    transition: transform 0.2s;
+}
+
+body[data-jct-theme].jct-nav-collapsed #jct-nav-toggle {
+    transform: rotate(180deg);
+}
+
+/* --- 分组标题 --- */
+#jct-side-nav .jct-nav-group-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--jct-nav-text);
+    opacity: 0.6;
+    padding: 16px 16px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* --- 导航项 --- */
+#jct-side-nav .jct-nav-item a {
+    display: flex;
+    align-items: center;
+    padding: 9px 16px;
+    color: var(--jct-nav-text);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    border-left: 3px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+    font-size: 13.5px;
+}
+
+#jct-side-nav .jct-nav-item a:hover {
+    background-color: var(--jct-nav-hover-bg);
+    color: var(--jct-nav-active-text);
+    border-left-color: var(--jct-primary-light);
+}
+
+#jct-side-nav .jct-nav-item.active > a {
+    background-color: var(--jct-nav-active-bg);
+    color: var(--jct-nav-active-text);
+    border-left-color: var(--jct-nav-active-text);
+    font-weight: 600;
+}
+
+#jct-side-nav .jct-nav-item .jct-nav-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-right: 10px;
+    opacity: 0.85;
+}
+
+#jct-side-nav .jct-nav-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- 二级菜单 --- */
+#jct-side-nav .jct-nav-sub {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+}
+
+#jct-side-nav .jct-nav-item.open > .jct-nav-sub {
+    max-height: 600px;
+}
+
+#jct-side-nav .jct-nav-sub .jct-nav-item a {
+    padding-left: 46px;
+    font-size: 13px;
+}
+
+/* --- 主内容区偏移 --- */
+body[data-jct-theme].jct-sidenav-active #page-body,
+body[data-jct-theme].jct-sidenav-active #main {
+    margin-left: var(--jct-nav-width, 220px) !important;
+    transition: margin-left 0.2s ease;
+}
+
+body[data-jct-theme].jct-sidenav-active.jct-nav-collapsed #page-body,
+body[data-jct-theme].jct-sidenav-active.jct-nav-collapsed #main {
+    margin-left: 56px !important;
+}
+
+/* 顶部 header 偏移 */
+body[data-jct-theme].jct-sidenav-active #header,
+body[data-jct-theme].jct-sidenav-active .aui-page-header {
+    margin-left: var(--jct-nav-width, 220px) !important;
+    transition: margin-left 0.2s ease;
+}
+
+body[data-jct-theme].jct-sidenav-active.jct-nav-collapsed #header,
+body[data-jct-theme].jct-sidenav-active.jct-nav-collapsed .aui-page-header {
+    margin-left: 56px !important;
+}
+
+/* ============================================================
+   Jira 核心组件色彩适配
+   ============================================================ */
+
+/* --- 面包屑 --- */
+body[data-jct-theme] #breadcrumbs-container,
+body[data-jct-theme] .aui-page-header-inner {
+    background-color: var(--jct-surface);
+    border-bottom: 1px solid var(--jct-border);
+}
+
+/* --- 面板 / 卡片 --- */
+body[data-jct-theme] .aui-panel,
+body[data-jct-theme] .module,
+body[data-jct-theme] .issue-container {
+    background-color: var(--jct-surface);
+    border: 1px solid var(--jct-border);
+    border-radius: 4px;
+}
+
+/* --- 主要按钮 --- */
+body[data-jct-theme] .aui-button.aui-button-primary,
+body[data-jct-theme] .submit,
+body[data-jct-theme] input[type="submit"].button-primary {
+    background-color: var(--jct-btn-primary-bg) !important;
+    border-color: var(--jct-btn-primary-bg) !important;
+    color: var(--jct-btn-primary-text) !important;
+}
+
+body[data-jct-theme] .aui-button.aui-button-primary:hover,
+body[data-jct-theme] .submit:hover {
+    background-color: var(--jct-btn-primary-hover) !important;
+    border-color: var(--jct-btn-primary-hover) !important;
+}
+
+/* --- 标签页 --- */
+body[data-jct-theme] .aui-tabs .tabs-menu .menu-item.active-tab > a {
+    border-bottom-color: var(--jct-primary) !important;
+    color: var(--jct-primary) !important;
+}
+
+/* --- 表格 --- */
+body[data-jct-theme] .aui table thead th,
+body[data-jct-theme] table.aui thead th {
+    background-color: var(--jct-primary-bg) !important;
+    color: var(--jct-text-primary) !important;
+    border-bottom: 2px solid var(--jct-primary) !important;
+}
+
+body[data-jct-theme] .aui table tbody tr:hover td,
+body[data-jct-theme] table.aui tbody tr:hover td {
+    background-color: var(--jct-primary-bg) !important;
+}
+
+/* --- 状态徽章（保留原色，避免误改） --- */
+body[data-jct-theme] .aui-lozenge {
+    /* 不覆盖，保持 Jira 原有状态色 */
+}
+
+/* --- Dashboard 组件头 --- */
+body[data-jct-theme] .gadget .gadget-title {
+    background-color: var(--jct-primary-bg) !important;
+    border-bottom: 2px solid var(--jct-primary) !important;
+    color: var(--jct-text-primary) !important;
+}
+
+/* --- Scrum / Kanban 面板 --- */
+body[data-jct-theme] .ghx-board .ghx-column-header {
+    background-color: var(--jct-primary-bg) !important;
+    border-top: 3px solid var(--jct-primary) !important;
+}
+
+/* --- 问题详情标题 --- */
+body[data-jct-theme] #summary-val {
+    color: var(--jct-text-primary);
+}
+
+/* --- 侧边栏（问题详情右侧属性面板） --- */
+body[data-jct-theme] #viewissue-sidebar,
+body[data-jct-theme] .aui-sidebar {
+    background-color: var(--jct-content-bg);
+    border-left: 1px solid var(--jct-border);
+}
+
+/* ============================================================
+   系统管理页面 — 保守覆盖，仅修改主色
+   ============================================================ */
+
+body[data-jct-theme].admin-page #header {
+    background-color: var(--jct-topbar-bg) !important;
+}
+
+/* ============================================================
+   登录页视觉改造
+   注意：绝不修改 form action、hidden input、CSRF token
+         仅纯视觉层 CSS
+   ============================================================ */
+
+body[data-jct-theme].login-page {
+    background: var(--jct-login-bg) !important;
+    /* 传统宫廷图案底纹（SVG data URI 几何纹样）*/
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.04) 0%, transparent 50%) !important;
+}
+
+/* --- 登录面板 --- */
+body[data-jct-theme].login-page #login-form-container,
+body[data-jct-theme].login-page #login-container,
+body[data-jct-theme].login-page .login-container {
+    background-color: var(--jct-login-panel-bg) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.35) !important;
+    padding: 40px 48px !important;
+    max-width: 420px !important;
+    width: 100% !important;
+}
+
+/* --- 登录标题 --- */
+body[data-jct-theme].login-page #login-form-container h1,
+body[data-jct-theme].login-page .login-container h1,
+body[data-jct-theme].login-page #header-logo {
+    color: var(--jct-login-accent) !important;
+    text-align: center !important;
+}
+
+/* --- 输入框 --- */
+body[data-jct-theme].login-page input[type="text"],
+body[data-jct-theme].login-page input[type="password"],
+body[data-jct-theme].login-page input[type="email"] {
+    border: 1px solid var(--jct-border) !important;
+    border-radius: 4px !important;
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    transition: border-color 0.2s !important;
+}
+
+body[data-jct-theme].login-page input[type="text"]:focus,
+body[data-jct-theme].login-page input[type="password"]:focus {
+    border-color: var(--jct-login-accent) !important;
+    outline: 2px solid rgba(192, 57, 43, 0.2) !important;
+}
+
+/* --- 登录按钮 --- */
+body[data-jct-theme].login-page #login-form input[type="submit"],
+body[data-jct-theme].login-page .aui-button-primary,
+body[data-jct-theme].login-page input[name="login"] {
+    background-color: var(--jct-login-accent) !important;
+    border-color: var(--jct-login-accent) !important;
+    color: #FFFFFF !important;
+    width: 100% !important;
+    padding: 11px !important;
+    border-radius: 4px !important;
+    font-size: 15px !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s !important;
+}
+
+body[data-jct-theme].login-page #login-form input[type="submit"]:hover,
+body[data-jct-theme].login-page .aui-button-primary:hover {
+    background-color: var(--jct-primary-hover) !important;
+}
+
+/* --- 错误提示（保留 Jira 原有样式，仅确保可见） --- */
+body[data-jct-theme].login-page .aui-message.aui-message-error,
+body[data-jct-theme].login-page .error,
+body[data-jct-theme].login-page .aui-message-error {
+    background-color: #FEF2F2 !important;
+    border-left: 4px solid #E53E3E !important;
+    color: #C53030 !important;
+    border-radius: 4px !important;
+    padding: 12px 16px !important;
+    margin-bottom: 16px !important;
+}
+
+/* 居中登录面板 */
+body[data-jct-theme].login-page #login-form-container,
+body[data-jct-theme].login-page .login-container {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+}
+
+/* ============================================================
+   响应式：小屏幕折叠导航
+   ============================================================ */
+
+@media (max-width: 1024px) {
+    body[data-jct-theme].jct-sidenav-active #jct-side-nav {
+        width: 56px;
+    }
+
+    body[data-jct-theme].jct-sidenav-active #jct-side-nav .jct-nav-label,
+    body[data-jct-theme].jct-sidenav-active #jct-side-nav .jct-nav-group-title {
+        display: none;
+    }
+
+    body[data-jct-theme].jct-sidenav-active #page-body,
+    body[data-jct-theme].jct-sidenav-active #main,
+    body[data-jct-theme].jct-sidenav-active #header {
+        margin-left: 56px !important;
+    }
+}
+
+/* ============================================================
+   滚动条美化
+   ============================================================ */
+
+body[data-jct-theme] ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+body[data-jct-theme] ::-webkit-scrollbar-track {
+    background: var(--jct-content-bg);
+}
+
+body[data-jct-theme] ::-webkit-scrollbar-thumb {
+    background: var(--jct-border);
+    border-radius: 3px;
+}
+
+body[data-jct-theme] ::-webkit-scrollbar-thumb:hover {
+    background: var(--jct-primary);
+}

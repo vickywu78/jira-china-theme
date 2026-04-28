@@ -1,0 +1,123 @@
+package com.jingao.jira.theme.servlet;
+
+import com.atlassian.sal.api.auth.LoginUriProvider;
+import com.atlassian.sal.api.user.UserManager;
+import com.atlassian.sal.api.user.UserProfile;
+import com.atlassian.templaterenderer.TemplateRenderer;
+import com.jingao.jira.theme.api.ThemeConfigService;
+
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.net.URI;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * 主题管理配置页 Servlet。
+ * 路径：/plugins/servlet/jira-china-theme/admin
+ * 仅系统管理员可访问。
+ */
+public class ThemeAdminServlet extends HttpServlet {
+
+    private final ThemeConfigService themeConfigService;
+    private final UserManager userManager;
+    private final LoginUriProvider loginUriProvider;
+    private final TemplateRenderer templateRenderer;
+
+    public ThemeAdminServlet(
+            final ThemeConfigService themeConfigService,
+            final UserManager userManager,
+            final LoginUriProvider loginUriProvider,
+            final TemplateRenderer templateRenderer) {
+        this.themeConfigService = themeConfigService;
+        this.userManager = userManager;
+        this.loginUriProvider = loginUriProvider;
+        this.templateRenderer = templateRenderer;
+    }
+
+    @Override
+    protected void doGet(
+            final HttpServletRequest request,
+            final HttpServletResponse response) throws ServletException, IOException {
+
+        if (!checkAdmin(request, response)) {
+            return;
+        }
+
+        response.setContentType("text/html;charset=UTF-8");
+
+        final Map<String, Object> context = buildContext();
+        templateRenderer.render("templates/admin.vm", context, response.getWriter());
+    }
+
+    @Override
+    protected void doPost(
+            final HttpServletRequest request,
+            final HttpServletResponse response) throws ServletException, IOException {
+
+        if (!checkAdmin(request, response)) {
+            return;
+        }
+
+        // 读取表单参数并保存
+        final String activeTheme = request.getParameter("activeTheme");
+        if (activeTheme != null) {
+            themeConfigService.setActiveTheme(activeTheme);
+        }
+
+        themeConfigService.setSongFontEnabled(
+                "true".equals(request.getParameter("songFontEnabled")));
+        themeConfigService.setSideNavEnabled(
+                "true".equals(request.getParameter("sideNavEnabled")));
+        themeConfigService.setLoginThemeEnabled(
+                "true".equals(request.getParameter("loginThemeEnabled")));
+
+        // 重定向回 GET 页面（PRG 模式）
+        response.sendRedirect(request.getRequestURI() + "?saved=true");
+    }
+
+    // ------------------------------------------------------------------ helpers
+
+    private Map<String, Object> buildContext() {
+        final Map<String, Object> ctx = new HashMap<>();
+        ctx.put("activeTheme",       themeConfigService.getActiveTheme());
+        ctx.put("songFontEnabled",   themeConfigService.isSongFontEnabled());
+        ctx.put("sideNavEnabled",    themeConfigService.isSideNavEnabled());
+        ctx.put("loginThemeEnabled", themeConfigService.isLoginThemeEnabled());
+        ctx.put("THEME_PALACE_RED",  ThemeConfigService.THEME_PALACE_RED);
+        ctx.put("THEME_TECH_GRAY",   ThemeConfigService.THEME_TECH_GRAY);
+        return ctx;
+    }
+
+    /**
+     * 检查管理员权限，未登录则跳转登录页，非管理员返回 403。
+     * @return true 表示有权限，false 表示已写入响应
+     */
+    private boolean checkAdmin(
+            final HttpServletRequest request,
+            final HttpServletResponse response) throws IOException {
+
+        final UserProfile user = userManager.getRemoteUser(request);
+        if (user == null) {
+            response.sendRedirect(loginUriProvider.getLoginUri(getUri(request)).toASCIIString());
+            return false;
+        }
+        if (!userManager.isSystemAdmin(user.getUserKey())) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN,
+                    "需要系统管理员权限才能访问此页面");
+            return false;
+        }
+        return true;
+    }
+
+    private URI getUri(final HttpServletRequest request) {
+        final StringBuffer sb = request.getRequestURL();
+        if (request.getQueryString() != null) {
+            sb.append('?').append(request.getQueryString());
+        }
+        return URI.create(sb.toString());
+    }
+}

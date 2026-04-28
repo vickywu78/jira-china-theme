@@ -1,0 +1,1 @@
+/data/wuzhengxing/.sdkman/candidates/java/current/bin/javadoc -J-Xmx1024m @options @argfile

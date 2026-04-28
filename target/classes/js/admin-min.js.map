@@ -1,0 +1,8 @@
+{
+"version":3,
+"file":"/dummy-file-path",
+"lineCount":1,
+"mappings":"AACE,SAAS,EAAG,CAIVA,QAAAC,iBAAA,CAA0B,QAA1B,CAAoC,QAAS,CAACC,CAAD,CAAI,CACvB,aAAtB,GAAIA,CAAAC,OAAAC,KAAJ,GACiBJ,QAAAK,iBAAAC,CAA0B,oBAA1BA,CACbC,QAAA,CAAe,QAAS,CAACC,CAAD,CAAK,CACzBA,CAAAC,UAAAC,OAAA,CAAoB,oBAApB,CADyB,CAA7B,CAGA,CAAIR,CAAAC,OAAAQ,cAAJ,EACIT,CAAAC,OAAAQ,cAAAF,UAAAG,IAAA,CAAqC,oBAArC,CANR,CAD6C,CAAjD,CAJU,CAAZ,CAAA;",
+"sources":["input.js"],
+"names":["document","addEventListener","e","target","name","querySelectorAll","labels","forEach","lb","classList","remove","parentElement","add"]
+}
