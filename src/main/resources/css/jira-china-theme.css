@@ -177,6 +177,27 @@ body[data-jct-theme] .aui-header .aui-header-logo-text {
 }
 
 /* ============================================================
+   侧边栏 Logo 区域样式
+   ============================================================ */
+
+#jct-side-nav .jct-nav-logo-icon {
+    font-family: "SimSun", "宋体", serif;
+    font-size: 20px;
+    color: #FFFFFF;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    /* 使用"管"字作为 logo 图标底色方块 */
+    background-color: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    font-weight: bold;
+    letter-spacing: 0;
+}
+
+/* ============================================================
    左侧纵向导航
    当 JS 在 #page-body 上添加 jct-sidenav-active 时激活
    ============================================================ */

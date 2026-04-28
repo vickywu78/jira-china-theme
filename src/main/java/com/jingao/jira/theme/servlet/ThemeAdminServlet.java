@@ -1,5 +1,6 @@
 package com.jingao.jira.theme.servlet;
 
+import com.atlassian.sal.api.ApplicationProperties;
 import com.atlassian.sal.api.auth.LoginUriProvider;
 import com.atlassian.sal.api.user.UserManager;
 import com.atlassian.sal.api.user.UserProfile;
@@ -26,16 +27,19 @@ public class ThemeAdminServlet extends HttpServlet {
     private final UserManager userManager;
     private final LoginUriProvider loginUriProvider;
     private final TemplateRenderer templateRenderer;
+    private final ApplicationProperties applicationProperties;
 
     public ThemeAdminServlet(
             final ThemeConfigService themeConfigService,
             final UserManager userManager,
             final LoginUriProvider loginUriProvider,
-            final TemplateRenderer templateRenderer) {
+            final TemplateRenderer templateRenderer,
+            final ApplicationProperties applicationProperties) {
         this.themeConfigService = themeConfigService;
         this.userManager = userManager;
         this.loginUriProvider = loginUriProvider;
         this.templateRenderer = templateRenderer;
+        this.applicationProperties = applicationProperties;
     }
 
     @Override
@@ -49,7 +53,7 @@ public class ThemeAdminServlet extends HttpServlet {
 
         response.setContentType("text/html;charset=UTF-8");
 
-        final Map<String, Object> context = buildContext();
+        final Map<String, Object> context = buildContext(request);
         templateRenderer.render("templates/admin.vm", context, response.getWriter());
     }
 
@@ -62,7 +66,6 @@ public class ThemeAdminServlet extends HttpServlet {
             return;
         }
 
-        // 读取表单参数并保存
         final String activeTheme = request.getParameter("activeTheme");
         if (activeTheme != null) {
             themeConfigService.setActiveTheme(activeTheme);
@@ -75,13 +78,12 @@ public class ThemeAdminServlet extends HttpServlet {
         themeConfigService.setLoginThemeEnabled(
                 "true".equals(request.getParameter("loginThemeEnabled")));
 
-        // 重定向回 GET 页面（PRG 模式）
         response.sendRedirect(request.getRequestURI() + "?saved=true");
     }
 
     // ------------------------------------------------------------------ helpers
 
-    private Map<String, Object> buildContext() {
+    private Map<String, Object> buildContext(final HttpServletRequest request) {
         final Map<String, Object> ctx = new HashMap<>();
         ctx.put("activeTheme",       themeConfigService.getActiveTheme());
         ctx.put("songFontEnabled",   themeConfigService.isSongFontEnabled());
@@ -89,13 +91,12 @@ public class ThemeAdminServlet extends HttpServlet {
         ctx.put("loginThemeEnabled", themeConfigService.isLoginThemeEnabled());
         ctx.put("THEME_PALACE_RED",  ThemeConfigService.THEME_PALACE_RED);
         ctx.put("THEME_TECH_GRAY",   ThemeConfigService.THEME_TECH_GRAY);
+        ctx.put("saved",             "true".equals(request.getParameter("saved")));
+        ctx.put("baseUrl",           applicationProperties.getBaseUrl());
+        ctx.put("contextPath",       request.getContextPath());
         return ctx;
     }
 
-    /**
-     * 检查管理员权限，未登录则跳转登录页，非管理员返回 403。
-     * @return true 表示有权限，false 表示已写入响应
-     */
     private boolean checkAdmin(
             final HttpServletRequest request,
             final HttpServletResponse response) throws IOException {

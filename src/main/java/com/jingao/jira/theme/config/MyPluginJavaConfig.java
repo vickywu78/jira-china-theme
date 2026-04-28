@@ -84,9 +84,10 @@ public class MyPluginJavaConfig {
             final ThemeConfigService themeConfigService,
             final UserManager userManager,
             final LoginUriProvider loginUriProvider,
-            final TemplateRenderer templateRenderer) {
+            final TemplateRenderer templateRenderer,
+            final ApplicationProperties applicationProperties) {
         return new ThemeAdminServlet(themeConfigService, userManager,
-                loginUriProvider, templateRenderer);
+                loginUriProvider, templateRenderer, applicationProperties);
     }
 
     // ------------------------------------------------------------------ OSGi exports
