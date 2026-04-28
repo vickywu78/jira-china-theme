@@ -93,7 +93,12 @@ public class ThemeAdminServlet extends HttpServlet {
         ctx.put("THEME_TECH_GRAY",   ThemeConfigService.THEME_TECH_GRAY);
         ctx.put("saved",             "true".equals(request.getParameter("saved")));
         ctx.put("baseUrl",           applicationProperties.getBaseUrl());
-        ctx.put("contextPath",       request.getContextPath());
+        // contextPath 供模板中链接拼接使用
+        final String baseUrl = applicationProperties.getBaseUrl();
+        final String contextPath = baseUrl != null && baseUrl.contains("/")
+                ? ""   // Jira 通常部署在根路径
+                : request.getContextPath();
+        ctx.put("contextPath", request.getContextPath() != null ? request.getContextPath() : "");
         return ctx;
     }
 

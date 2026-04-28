@@ -202,19 +202,24 @@ body[data-jct-theme] .aui-header .aui-header-logo-text {
    当 JS 在 #page-body 上添加 jct-sidenav-active 时激活
    ============================================================ */
 
-/* --- 仅隐藏 primary nav 的导航链接（保留 secondary nav：齿轮 + 头像） ---
-   Jira 8.x header 结构：
-     .aui-header-primary > .aui-nav  → 主菜单（Projects/Issues/Boards…）
-     .aui-header-secondary > .aui-nav → 用户菜单（搜索/创建/齿轮/头像）
-   只隐藏前者，secondary 保持可见。
+/* --- 仅隐藏 primary nav（主菜单链接），绝对不碰 secondary nav（齿轮+头像）---
+   Jira 8.x header DOM：
+     .aui-header-primary .aui-nav  → Projects / Issues / Boards（移至左侧后隐藏）
+     .aui-header-secondary         → ⚙️ 齿轮、👤 头像（必须保留）
 */
-body[data-jct-theme].jct-sidenav-active #header .aui-header-primary > .aui-nav {
+body[data-jct-theme].jct-sidenav-active #header .aui-header-primary .aui-nav {
     display: none !important;
 }
-/* 保留 secondary（齿轮 + 头像）完整可见 */
-body[data-jct-theme].jct-sidenav-active #header .aui-header-secondary,
-body[data-jct-theme].jct-sidenav-active #header .aui-header-secondary .aui-nav {
+/* 双重保险：强制 secondary 始终可见 */
+body[data-jct-theme].jct-sidenav-active #header .aui-header-secondary {
     display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+body[data-jct-theme].jct-sidenav-active #header .aui-header-secondary .aui-nav,
+body[data-jct-theme].jct-sidenav-active #header .aui-header-secondary > ul {
+    display: flex !important;
+    visibility: visible !important;
 }
 
 /* --- 左侧导航容器 --- */
