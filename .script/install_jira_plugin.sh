@@ -1,7 +1,7 @@
 JIRA_URL="http://localhost:8080"
 JIRA_USER="wuzhengxing"
 JIRA_PASS="bAbY52109"
-JAR_PATH="${1:-target/jira-china-theme-1.0.0-SNAPSHOT.jar}"
+JAR_PATH="${1:-target/jira-china-theme-2.0.0-SNAPSHOT.jar}"
 
 # 获取 UPM token
 UPM_TOKEN=$(curl -s -u $JIRA_USER:$JIRA_PASS \
